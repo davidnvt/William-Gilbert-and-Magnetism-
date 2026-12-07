@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IELTS Reading: William Gilbert and Magnetism</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+    /* ---------- TOP BAR (giống thanh tiêu đề bài thi IELTS trên máy) ---------- */
+    .topbar {
+        flex: 0 0 auto;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #ffffff;
+        border-bottom: 1px solid #d0d0d0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .logo {
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: 1px;
+        color: #d4002a;
+    }
+    .candidate { font-size: 14px; color: #333; }
+    .candidate a { color: #0b57d0; font-weight: 700; text-decoration: none; }
+    .candidate a:hover { text-decoration: underline; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .score { font-weight: 700; border: 1px solid #000; padding: 3px 10px; }
+    .btn-reset {
+        font-family: inherit; font-size: 13px;
+        background: #fff; border: 1px solid #767676; padding: 4px 12px; cursor: pointer;
+    }
+    .btn-reset:hover { background: #f0f0f0; }
+
+    /* ---------- PART BAR ---------- */
+    .part-bar {
+        flex: 0 0 auto;
+        background: #f1f2ec;
+        border-bottom: 1px solid #d0d0d0;
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .part-bar strong { font-size: 15px; }
+
+    /* ---------- MAIN SPLIT ---------- */
+    .dashboard {
+        flex: 1 1 auto;
+        display: flex;
+        min-height: 0;
+    }
+    .reading-panel {
+        width: 50%;
+        overflow-y: auto;
+        padding: 24px 32px 40px;
+        background: #ffffff;
+    }
+    .divider {
+        flex: 0 0 8px;
+        background: #e5e5e5;
+        border-left: 1px solid #d0d0d0;
+        border-right: 1px solid #d0d0d0;
+    }
+    .quiz-panel {
+        width: 50%;
+        overflow-y: auto;
+        padding: 24px 32px 40px;
+        background: #ffffff;
+    }
+
+    .reading-panel h1 {
+        font-size: 20px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .reading-panel p {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 16px;
+        text-align: left;
+    }
+
+    /* ---------- QUESTIONS ---------- */
+    .q-block { margin-bottom: 36px; }
+    .q-block h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .q-instr { font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+    .q-instr p { margin-bottom: 4px; }
+    .tfng-key { margin: 10px 0 0; border-collapse: collapse; }
+    .tfng-key td { padding: 2px 14px 2px 0; vertical-align: top; }
+
+    .notes-box {
+        border: 1px solid #000;
+        padding: 18px 22px;
+        line-height: 2.3;
+        font-size: 15px;
+    }
+    .notes-box h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+    .notes-box h4 { font-size: 15px; font-weight: 700; margin-top: 8px; }
+    .notes-box ul { list-style: none; padding-left: 4px; }
+    .notes-box li { display: block; padding-left: 16px; text-indent: -16px; }
+    .notes-box li::before { content: "•"; display: inline-block; width: 16px; text-indent: 0; }
+
+    .gap {
+        display: inline-block;
+        width: 96px;
+        height: 26px;
+        padding: 0 4px;
+        margin: 0 3px;
+        border: 1px solid #767676;
+        border-radius: 0;
+        font-family: inherit;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        text-indent: 0;
+        background: #fff;
+        color: #000;
+    }
+    .gap::placeholder { color: #000; font-weight: 700; }
+    .gap:focus { outline: 2px solid #0b57d0; outline-offset: 0; border-color: #0b57d0; }
+    .gap:disabled { color: #000; background: #fff; }
+    .gap.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .gap.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    .tf-item { margin-bottom: 20px; }
+    .tf-item.active { background: #fbfbf6; }
+    .tf-stmt { font-size: 15px; line-height: 1.6; margin-bottom: 6px; }
+    .tf-stmt b { margin-right: 6px; }
+    .tf-options { display: flex; flex-direction: column; gap: 2px; padding-left: 22px; }
+    .tf-options label {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 15px; cursor: pointer; padding: 3px 6px; width: fit-content;
+    }
+    .tf-options label:hover { background: #f1f2ec; }
+    .tf-options input { width: 16px; height: 16px; accent-color: #000; }
+    .tf-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .tf-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+
+    /* ---------- GIẢI THÍCH TIẾNG VIỆT ---------- */
+    .exp {
+        display: none;
+        margin-top: 10px;
+        border: 1px solid #d0d0d0;
+        border-left: 4px solid #767676;
+        background: #fafafa;
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: #1e8e3e; }
+    .exp.bad { border-left-color: #d4002a; }
+    .exp .verdict { font-weight: 700; margin-bottom: 6px; }
+    .exp.ok .verdict { color: #1e8e3e; }
+    .exp.bad .verdict { color: #d4002a; }
+    .exp p { margin-bottom: 4px; }
+    .exp .quote {
+        font-style: italic;
+        background: #fff;
+        border: 1px dashed #c8c8c8;
+        padding: 6px 10px;
+        margin: 6px 0;
+    }
+    .exp .tip { color: #6b4e00; background: #fff8e1; padding: 4px 8px; margin-top: 6px; }
+    .notes-exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .notes-exp-title.show { display: block; }
+
+    .summary {
+        display: none;
+        border: 2px solid #000;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .summary.show { display: block; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .navbar {
+        flex: 0 0 auto;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+        border-top: 1px solid #d0d0d0;
+        background: #ffffff;
+    }
+    .nav-part { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-part > span { font-weight: 700; margin-right: 8px; font-size: 14px; }
+    .nav-num {
+        width: 28px; height: 28px;
+        font-family: inherit; font-size: 13px;
+        border: 1px solid #767676; background: #fff; cursor: pointer;
+    }
+    .nav-num:hover { border-color: #000; }
+    .nav-num.answered { background: #e5e5e5; border-color: #333; font-weight: 700; }
+    .nav-num.correct { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .nav-num.wrong { background: #d4002a; border-color: #d4002a; color: #fff; }
+
+    .btn-submit {
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        background: #000; color: #fff; border: 1px solid #000;
+        padding: 8px 18px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #333; }
+    .btn-submit:disabled { background: #a0a0a0; border-color: #a0a0a0; cursor: not-allowed; }
+
+    /* ---------- HIGHLIGHT & NOTES ---------- */
+    mark.hl { background: #ffeb3b; color: inherit; cursor: pointer; padding: 0; }
+    mark.hl.has-note { background: #cfe3ff; border-bottom: 2px solid #0b57d0; }
+    mark.hl.note-end::after { content: "📝"; font-size: 11px; margin-left: 2px; }
+    .hl-menu, .note-pop {
+        position: fixed; display: none; z-index: 1000;
+        background: #fff; border: 1px solid #767676;
+        box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hl-menu button {
+        display: block; width: 100%; min-width: 120px; text-align: left;
+        padding: 8px 16px; border: none; background: #fff;
+        font: 14px Arial, Helvetica, sans-serif; cursor: pointer;
+    }
+    .hl-menu button:hover { background: #e8eef9; }
+    .hl-menu button + button { border-top: 1px solid #eee; }
+    .note-pop { padding: 10px; width: 270px; }
+    .note-pop .np-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .note-pop .np-quote { font-size: 12px; color: #555; font-style: italic; margin-bottom: 6px; max-height: 40px; overflow: hidden; }
+    .note-pop textarea {
+        width: 100%; height: 90px; resize: vertical; padding: 6px;
+        font: 14px Arial, Helvetica, sans-serif; border: 1px solid #767676;
+    }
+    .note-pop .np-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+    .note-pop .np-actions button { font: 13px Arial; padding: 4px 12px; border: 1px solid #767676; background: #fff; cursor: pointer; }
+    .note-pop .np-actions .np-save { background: #000; color: #fff; border-color: #000; }
+    .part-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    .hl-hint { font-size: 12px; color: #666; }
+
+    @media (max-width: 900px) {
+        body { overflow: auto; height: auto; display: block; }
+        .dashboard { flex-direction: column; }
+        .reading-panel, .quiz-panel { width: 100%; padding: 20px; overflow: visible; }
+        .divider { flex: 0 0 8px; border: none; border-top: 1px solid #d0d0d0; border-bottom: 1px solid #d0d0d0; }
+        .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+        .navbar { position: sticky; bottom: 0; height: auto; padding: 8px 12px; flex-wrap: wrap; }
+        .candidate { font-size: 13px; }
+    }
+
+    .passage-sub { text-align: center; font-style: italic; font-size: 15px; margin: -12px 0 20px; color: #333; }
+    .reading-panel p .para-letter { font-weight: 700; margin-right: 8px; }
+    .reading-panel p.bullet { padding-left: 22px; text-indent: -14px; }
+    .notes-box p { margin: 6px 0; line-height: 2.3; }
+    .mc-question { font-size: 15px; line-height: 1.6; margin-bottom: 10px; }
+    .opt-list { margin: 6px 0 0 0; padding-left: 0; list-style: none; }
+    .opt-list li { margin-bottom: 4px; }
+    .tf-options label b { margin-right: 2px; }
+    .list-box { border: 1px solid #000; padding: 10px 18px; margin: 6px 0 16px; width: fit-content; max-width: 100%; line-height: 1.7; font-size: 15px; }
+    .list-box h3 { text-align: center; font-size: 15px; margin-bottom: 4px; }
+    .list-box .li { display: flex; gap: 12px; }
+    .list-box .li b { min-width: 30px; }
+    .sel-item { margin-bottom: 12px; }
+    .sel-row { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.5; }
+    .sel-row > b { min-width: 22px; }
+    .sel-row > span { flex: 0 1 auto; }
+    .sel-row select { font: 14px Arial, Helvetica, sans-serif; height: 28px; min-width: 84px; border: 1px solid #767676; background: #fff; padding: 0 4px; cursor: pointer; }
+    .sel-row select:focus { outline: 2px solid #0b57d0; }
+    .sel-row select.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .sel-row select.wrong { border: 2px solid #d4002a; background: #fdecee; }
+    .sel-row select:disabled { color: #000; opacity: 1; }
+    /* ---------- KÉO THẢ HEADING ---------- */
+    .drag-title { font-size: 16px; font-weight: 700; margin: 4px 0 4px; }
+    .drag-hint { font-size: 12px; color: #666; margin-bottom: 10px; }
+    .chip-list { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 44px; padding: 4px; border: 1px dashed transparent; }
+    .chip-list.over { border-color: #0b57d0; background: #f3f7ff; }
+    .chip {
+        border: 1px solid #c8c8c8; border-radius: 4px; padding: 6px 10px;
+        font-size: 14px; font-weight: 700; background: #fff; cursor: grab;
+        user-select: none; -webkit-user-select: none; line-height: 1.4;
+    }
+    .chip:hover { border-color: #767676; }
+    .chip:active { cursor: grabbing; }
+    .chip.picked { border-color: #0b57d0; background: #eef4ff; box-shadow: 0 0 0 1px #0b57d0; }
+    .chip-list.locked .chip { cursor: default; }
+    .drop-zone {
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        min-height: 36px; margin: 4px 0 8px; padding: 6px 12px;
+        border: 2px dashed #c8c8c8; border-radius: 4px; background: #fff;
+        font-size: 15px; font-weight: 700; cursor: pointer;
+        user-select: none; -webkit-user-select: none;
+    }
+    body.picking .drop-zone:not(.filled) { border-color: #0b57d0; }
+    .drop-zone.over { border-color: #0b57d0; background: #eef4ff; }
+    .drop-zone.filled { justify-content: flex-start; border-style: solid; border-color: #767676; background: #fafafa; }
+    .drop-zone .dz-text { cursor: grab; }
+    .drop-zone.correct { border: 2px solid #1e8e3e; background: #e9f6ec; cursor: default; }
+    .drop-zone.wrong { border: 2px solid #d4002a; background: #fdecee; cursor: default; }
+    .drop-zone.correct .dz-text, .drop-zone.wrong .dz-text { cursor: default; }
+  .list-tbl td{padding:4px 8px;vertical-align:top}
+  .multi-opts{flex-direction:column;align-items:flex-start}
+  .multi-opts label{align-items:flex-start}
+  .multi-opts input{margin-top:3px}
+  .multi-opts label span{flex:1;margin-left:6px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="logo">IELTS</span>
+        <span class="candidate"><a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener">Nguyễn Văn Thắng</a></span>
+    </div>
+    <div class="topbar-right">
+        <span class="score" id="scoreDisplay">0 / 13</span>
+        <button class="btn-reset" id="resetQuizBtn">Làm lại</button>
+    </div>
+</header>
+
+<div class="part-bar">
+    <div><strong>Part 1</strong><br>Read the text and answer questions 1–13.</div>
+</div>
+
+<main class="dashboard">
+    <section class="reading-panel">
+<h1>William Gilbert and Magnetism</h1>
+<p><span class="para-letter">A</span>The 16th and 17th centuries saw two great pioneers of modern science: Galileo and Gilbert. The impact of their findings is eminent. Gilbert was the first modern scientist, also the accredited father of the science of electricity and magnetism, an Englishman of learning and a physician at the court of Elizabeth. Prior to him, all that was known of electricity and magnetism was what the ancients knew, nothing more than that the lodestone possessed magnetic properties and that amber and jet, when rubbed, would attract bits of paper or other substances of small specific gravity. However, he is less well-known than he deserves.</p>
+<p><span class="para-letter">B</span>Gilbert’s birth predated Galileo. Born in an eminent local family in Colchester county in the UK, on May 24, 1544, he went to grammar school, and then studied medicine at St John’s College, Cambridge, graduating in 1573. Later he travelled on the continent and eventually settled down in London.</p>
+<p><span class="para-letter">C</span>He was a very successful and eminent doctor. All this culminated in his election to the president of the Royal Science Society. He was also appointed the personal physician to the Queen (Elizabeth I), and later knighted by the Queen. He faithfully served her until her death. However, he didn’t outlive the Queen for long and died on December 10, 1603, only a few months after his appointment as personal physician to King James.</p>
+<p><span class="para-letter">D</span>Gilbert was first interested in chemistry but later changed his focus due to the large portion of mysticism of alchemy involved (such as the transmutation of metal). He gradually developed his interest in physics after the great minds of the ancient, particularly about the knowledge the ancient Greeks had about lodestones, strange minerals with the power to attract iron. In the meantime, Britain became a major seafaring nation in 1588 when the Spanish Armada was defeated, opening the way to British settlement of America. British ships depended on the magnetic compass, yet no one understood why it worked. Did the Pole Star attract it, as Columbus once speculated; or was there a magnetic mountain at the pole, as described in the Odyssey, which ships would never approach, because the sailors thought its pull would yank out all their iron nails and fittings? For nearly 20 years William Gilbert conducted ingenious experiments to understand magnetism. His works include <i>On the Magnet and Magnetic Bodies, Great Magnet of the Earth</i>.</p>
+<p><span class="para-letter">E</span>Gilbert’s discovery was so important to modern physics. He investigated the nature of magnetism and electricity. He even coined the word “electric”. The early beliefs of magnetism were largely entangled with superstitions, such as that rubbing garlic on lodestone can neutralise its magnetism; sailors even believed the smell of garlic would interfere with the action of the compass, which is why helmsmen were forbidden to eat it near a ship’s compass. Gilbert also found that metals can be magnetised by rubbing materials such as fur, plastic or the like on them. He named the ends of a magnet “north pole” and “south pole”. The magnetic poles can attract or repel, depending on polarity. In addition, however, ordinary iron is always attracted to a magnet. Though he started to study the relationship between magnetism and electricity, sadly he didn’t complete it. His research of static electricity using amber and jet only demonstrated that objects with electrical charges can work like magnets attracting small pieces of paper and stuff. It is a French scientist named du Fay who discovered that there are actually two electrical charges, positive and negative.</p>
+<p><span class="para-letter">F</span>He also questioned the traditional astronomical beliefs. Though a Copernican, he didn’t express in his quintessential beliefs whether the earth is at the centre of the universe or in orbit around the sun. However, he believed that stars are not equidistant from the earth but have their own earth-like planets orbiting around them. The earth is itself like a giant magnet, which is also why compasses always point north. They spin on an axis that is aligned with the earth’s polarity. He even likened the polarity of the magnet to the polarity of the earth and built an entire magnetic philosophy on this analogy. In his explanation, magnetism was the soul of the earth. Thus a perfectly spherical lodestone, when aligned with the earth’s poles, would wobble all by itself in 24 hours. Further, he also believed that suns and other stars wobble just like the earth does around a crystal core, and speculated that the moon might also be a magnet caused to orbit by its magnetic attraction to the earth. This was perhaps the first proposal that a force might cause a heavenly orbit.</p>
+<p><span class="para-letter">G</span>His research method was revolutionary in that he used experiments rather than pure logic and reasoning like the ancient Greek philosophers did. It was a new attitude toward scientific investigation. Until then, scientific experiments were not in fashion. It was because of this scientific attitude, together with his contribution to our knowledge of magnetism, that a unit of magnetomotive force, also known as magnetic potential, was named the Gilbert in his honour. His approach of careful observation and experimentation rather than the authoritative opinion or deductive philosophy of others had laid the very foundation for modern science.</p></section>
+
+    <div class="divider"></div>
+
+    <section class="quiz-panel" id="quizPanel">
+        <div class="summary" id="summary"></div>
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<footer class="navbar">
+    <div class="nav-part" id="navPart"><span>Part 1</span></div>
+    <button class="btn-submit" id="navSubmitBtn">Nộp bài</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="hl-menu" id="hlMenu"></div>
+<div class="note-pop" id="notePop">
+    <div class="np-title">Notes</div>
+    <div class="np-quote" id="npQuote"></div>
+    <textarea id="npText" placeholder="Ghi chú của bạn..."></textarea>
+    <div class="np-actions">
+        <button id="npDelete">Delete</button>
+        <button id="npCancel">Cancel</button>
+        <button class="np-save" id="npSave">Save</button>
+    </div>
+</div>
+
+<script>
+    const HEADINGS = {
+        i: `Early years of Gilbert`,
+        ii: `What was new about his scientific research method`,
+        iii: `The development of chemistry`,
+        iv: `Questioning traditional astronomy`,
+        v: `Pioneers of the early science`,
+        vi: `Professional and social recognition`,
+        vii: `Becoming the president of the Royal Science Society`,
+        viii: `The great works of Gilbert`,
+        ix: `His discovery about magnetism`,
+        x: `His change of focus`
+    };
+    const TF = ['TRUE', 'FALSE', 'NOT GIVEN'].map(v => ({ v, label: v }));
+    const TEST = {
+        part: 1,
+        answers: {
+            1: `v`, 2: `i`, 3: `vi`, 4: `x`, 5: `ix`, 6: `iv`, 7: `ii`,
+            8: `TRUE`, 9: `TRUE`, 10: `NOT GIVEN`,
+            11: `C`, 12: `D`, 13: `E`
+        },
+        blocks: [
+            {
+                type: 'drag', title: `Questions 1–7`, options: Object.keys(HEADINGS), labels: HEADINGS,
+                instr: `<p>Reading Passage 1 has seven paragraphs, <b>A–G</b>.</p><p>Choose the correct heading for each paragraph from the list of headings below.</p><p>Move the correct heading into each gap 1–7 in the passage.</p>`,
+                items: 'ABCDEFG'.split('').map((L, i) => ({ n: 1 + i, para: L, text: `Paragraph ${L}` }))
+            },
+            {
+                type: 'radio', title: `Questions 8–10`, options: TF,
+                instr: `<p>Do the following statements agree with the information given in Reading Passage 1?</p><p>In boxes 8–10 on your answer sheet, write</p>
+                    <table class="tfng-key"><tr><td><b>TRUE</b></td><td>if the statement agrees with the information</td></tr><tr><td><b>FALSE</b></td><td>if the statement contradicts the information</td></tr><tr><td><b>NOT GIVEN</b></td><td>if there is no information on this</td></tr></table>`,
+                items: [
+                    { n: 8, text: `He is less famous than he should be.` },
+                    { n: 9, text: `He was famous as a doctor before he was employed by the Queen.` },
+                    { n: 10, text: `He lost faith in the medical theories of his time.` }
+                ]
+            },
+            {
+                type: 'multi', title: `Questions 11–13`, nums: [11, 12, 13], correct: ['C', 'D', 'E'],
+                instr: `<p>Choose <b>THREE</b> letters, <b>A–F</b>.</p><p>Write the correct letters in boxes 11–13 on your answer sheet.</p>`,
+                question: `Which <strong>THREE</strong> of the following are Gilbert's discoveries?`,
+                options: [
+                    { v: 'A', label: `Metal can be transformed into another.` },
+                    { v: 'B', label: `Garlic can remove magnetism.` },
+                    { v: 'C', label: `Metals can be magnetized.` },
+                    { v: 'D', label: `Stars are at different distances from the earth.` },
+                    { v: 'E', label: `The earth wobbles on its axis.` },
+                    { v: 'F', label: `There are two charges of electricity.` }
+                ]
+            }
+        ],
+        exp: {
+            1: {
+                kw: `two great <b>pioneers of modern science</b>`, loc: `Đoạn A, câu 1`,
+                quote: `The 16th and 17th centuries saw <b>two great pioneers of modern science</b>: Galileo and Gilbert... Gilbert was <b>the first modern scientist</b>, also the accredited father of the science of electricity and magnetism...`,
+                vi: `Đoạn A giới thiệu Galileo và Gilbert là những người tiên phong của khoa học hiện đại, và trước Gilbert hiểu biết về điện, từ chỉ dừng ở mức người xưa. Đáp án: <b>v</b> (Pioneers of the early science).`,
+                tip: ``
+            },
+            2: {
+                kw: `<b>Born</b> ... <b>grammar school</b> ... studied medicine`, loc: `Đoạn B`,
+                quote: `Gilbert's birth predated Galileo. <b>Born</b> in an eminent local family in Colchester... on May 24, 1544, he <b>went to grammar school</b>, and then <b>studied medicine</b> at St John's College, Cambridge, graduating in 1573.`,
+                vi: `Đoạn B kể về xuất thân, việc học hành và những năm đầu đời của Gilbert. Đáp án: <b>i</b> (Early years of Gilbert).`,
+                tip: ``
+            },
+            3: {
+                kw: `<b>successful and eminent doctor</b> ... president ... physician to the Queen ... <b>knighted</b>`, loc: `Đoạn C`,
+                quote: `He was <b>a very successful and eminent doctor</b>. All this culminated in his <b>election to the president</b> of the Royal Science Society. He was also <b>appointed the personal physician to the Queen</b>... and later <b>knighted</b> by the Queen.`,
+                vi: `Đoạn C liệt kê thành công nghề nghiệp (bác sĩ giỏi, bác sĩ riêng của Nữ hoàng, chủ tịch hội) và sự công nhận xã hội (được phong tước hiệp sĩ). Đáp án: <b>vi</b>.`,
+                tip: `Heading vii (Becoming the president of the Royal Science Society) chỉ là một chi tiết nhỏ trong đoạn C, không bao quát cả đoạn.`
+            },
+            4: {
+                kw: `first interested in chemistry but later <b>changed his focus</b>`, loc: `Đoạn D, câu 1–2`,
+                quote: `Gilbert was first interested in chemistry but later <b>changed his focus</b> due to the large portion of mysticism of alchemy involved... He gradually <b>developed his interest in physics</b>...`,
+                vi: `Đoạn D nói Gilbert chuyển từ hóa học sang vật lý (nghiên cứu từ tính). Đáp án: <b>x</b> (His change of focus).`,
+                tip: `Heading iii (The development of chemistry) là bẫy: đoạn D không nói về sự phát triển của ngành hóa học. Heading viii (The great works of Gilbert) chỉ ứng với câu cuối đoạn.`
+            },
+            5: {
+                kw: `investigated the nature of <b>magnetism</b> ... metals can be magnetised`, loc: `Đoạn E`,
+                quote: `Gilbert's discovery was so important to modern physics. He investigated the nature of <b>magnetism and electricity</b>... Gilbert also found that <b>metals can be magnetised</b>... He named the ends of a magnet "north pole" and "south pole".`,
+                vi: `Đoạn E trình bày các phát hiện của Gilbert về từ tính: kim loại có thể bị nhiễm từ, đặt tên cực bắc và cực nam. Đáp án: <b>ix</b> (His discovery about magnetism).`,
+                tip: ``
+            },
+            6: {
+                kw: `<b>questioned the traditional astronomical beliefs</b>`, loc: `Đoạn F, câu 1`,
+                quote: `He also <b>questioned the traditional astronomical beliefs</b>. Though a Copernican... he believed that stars are not equidistant from the earth...`,
+                vi: `Câu chủ đề của đoạn F gần như trùng với heading: "questioned" = "Questioning"; "traditional astronomical beliefs" = "traditional astronomy". Đáp án: <b>iv</b>.`,
+                tip: ``
+            },
+            7: {
+                kw: `research method was <b>revolutionary</b> ... used <b>experiments</b>`, loc: `Đoạn G, câu 1–3`,
+                quote: `His research method was <b>revolutionary</b> in that he <b>used experiments rather than pure logic and reasoning</b> like the ancient Greek philosophers did. It was <b>a new attitude</b> toward scientific investigation.`,
+                vi: `"What was new" = "revolutionary", "a new attitude"; "scientific research method" = "research method", "experiments". Đáp án: <b>ii</b>.`,
+                tip: ``
+            },
+            8: {
+                kw: `<b>less famous</b> than he should be`, loc: `Đoạn A, câu cuối`,
+                quote: `However, he is <b>less well-known than he deserves</b>.`,
+                vi: `"less famous" = "less well-known"; "than he should be" = "than he deserves". Đáp án: <b>TRUE</b>.`,
+                tip: ``
+            },
+            9: {
+                kw: `famous as a doctor <b>before</b> employed by the Queen`, loc: `Đoạn C, câu 1–3`,
+                quote: `He was a very successful and <b>eminent doctor</b>. <b>All this culminated in</b> his election to the president of the Royal Science Society. He was <b>also appointed the personal physician to the Queen</b>...`,
+                vi: `"eminent doctor" = bác sĩ nổi tiếng. Chính nhờ danh tiếng đó ("All this culminated in...") mà ông mới được bầu làm chủ tịch và được bổ nhiệm làm bác sĩ riêng của Nữ hoàng, tức là nổi tiếng trước khi phục vụ Nữ hoàng. Đáp án: <b>TRUE</b>.`,
+                tip: ``
+            },
+            10: {
+                kw: `<b>lost faith</b> in the <b>medical theories</b>`, loc: `Đoạn B–D`,
+                quote: `Gilbert was first interested in chemistry but later changed his focus due to the large portion of <b>mysticism of alchemy</b> involved...`,
+                vi: `Bài chỉ nói Gilbert học y và là bác sĩ giỏi. Thứ ông mất hứng thú là thuật giả kim (alchemy) trong hóa học, không phải các lý thuyết y học. Bài không đề cập thái độ của ông với y học thời đó. Đáp án: <b>NOT GIVEN</b>.`,
+                tip: `Bẫy: "changed his focus due to... mysticism of alchemy" nói về hóa học, không phải y học.`
+            },
+            11: {
+                kw: `<b>Gilbert's discoveries</b>`, loc: `Đoạn D, E, F`,
+                quote: `Gilbert also found that <b>metals can be magnetised</b>... he believed that <b>stars are not equidistant from the earth</b>... a perfectly spherical lodestone, when aligned with the earth's poles, would <b>wobble all by itself in 24 hours</b>... he also believed that suns and other stars <b>wobble just like the earth does</b>...`,
+                vi: `Ba phát hiện/quan điểm của Gilbert: kim loại có thể nhiễm từ (C), các ngôi sao cách Trái Đất những khoảng khác nhau (D), Trái Đất tự lắc quanh trục (E). Đáp án: <b>C, D, E</b>.`,
+                opts: {
+                    A: `Biến kim loại này thành kim loại khác ("transmutation of metal") là niềm tin huyền bí của thuật giả kim, chính là lý do Gilbert từ bỏ hóa học.`,
+                    B: `Tỏi làm mất từ tính chỉ là mê tín thời xưa ("superstitions"), không phải phát hiện của Gilbert.`,
+                    C: `"Gilbert also found that metals can be magnetised" (đoạn E).`,
+                    D: `"stars are not equidistant from the earth" = các sao ở khoảng cách khác nhau (đoạn F).`,
+                    E: `Nam châm cầu đặt theo cực Trái Đất tự lắc trong 24 giờ; ông cho rằng các ngôi sao "wobble just like the earth does" (đoạn F).`,
+                    F: `Người phát hiện hai loại điện tích dương và âm là du Fay, một người Pháp (đoạn E).`
+                },
+                tip: `Chú ý chủ thể: các phương án A, B, F đều có trong bài nhưng thuộc về người khác (nhà giả kim, người xưa, du Fay).`
+            }
+        }
+    };
+
+    // ================== ENGINE ==================
+    const NUMS = [];
+    const blockOf = {};
+    TEST.blocks.forEach(b => {
+        const ns = b.type === 'notes' ? b.gaps : b.type === 'multi' ? b.nums : b.items.map(i => i.n);
+        ns.forEach(n => { NUMS.push(n); blockOf[n] = b; });
+    });
+    NUMS.sort((a, b) => a - b);
+    const TOTAL = NUMS.length;
+
+    const emptyUser = () => { const u = {}; NUMS.forEach(n => u[n] = ""); return u; };
+    let user = emptyUser();
+    let submitted = false;
+    const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const isGap = n => blockOf[n].type === 'notes';
+    const norm = s => s.trim().toLowerCase().replace(/\s+/g, ' ');
+
+    function isCorrect(n) {
+        const v = user[n];
+        if (!v) return false;
+        if (blockOf[n].type === 'multi') return blockOf[n].correct.includes(v);
+        const a = TEST.answers[n];
+        return Array.isArray(a) ? a.map(norm).includes(norm(v)) : v === a;
+    }
+    function label(n, v) {
+        const b = blockOf[n];
+        if (!v) return '(bỏ trống)';
+        if (b.type === 'drag') return b.labels[v];
+        return b.labels && b.labels[v] ? `${esc(v)} (${b.labels[v]})` : esc(v);
+    }
+    const correctVal = n => Array.isArray(TEST.answers[n]) ? TEST.answers[n][0] : TEST.answers[n];
+
+    function gap(n) {
+        return `<input type="text" class="gap" id="inp-${n}" placeholder="${n}" autocomplete="off" spellcheck="false" value="${esc(user[n])}" ${submitted ? 'disabled' : ''}>`;
+    }
+
+    function expHtml(n) {
+        const e = TEST.exp[n], ok = isCorrect(n);
+        let h = `<div class="verdict">${ok ? '✓ Đúng' : '✗ Sai'} | Câu ${n}: Bạn trả lời: <u>${label(n, user[n])}</u> | Đáp án: <u>${label(n, correctVal(n))}</u></div>`;
+        if (e.kw) h += `<p><b>🔑 Từ khóa:</b> ${e.kw}</p>`;
+        h += `<p><b>📍 Vị trí:</b> ${e.loc}</p><div class="quote">${e.quote}</div><p><b>📖 Giải thích:</b> ${e.vi}</p>`;
+        if (e.opts) h += `<p><b>Phân tích từng phương án:</b></p><ul class="opt-list">${Object.entries(e.opts).map(([L, w]) => `<li>${L === correctVal(n) ? '✅' : '❌'} <b>${L}</b>: ${w}</li>`).join('')}</ul>`;
+        if (e.tip) h += `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>`;
+        return h;
+    }
+
+    function multiExp(b, sel, cnt) {
+        const e = TEST.exp[b.nums[0]];
+        let h = `<div class="verdict">${cnt === b.correct.length ? '✓ Đúng' : cnt ? '◐ Đúng một phần' : '✗ Sai'} | Câu ${b.nums[0]}–${b.nums[b.nums.length - 1]}: Bạn chọn: <u>${sel.length ? sel.slice().sort().join(', ') : '(bỏ trống)'}</u> | Đáp án: <u>${b.correct.join(', ')}</u> (đúng ${cnt}/${b.correct.length})</div>`;
+        if (e.kw) h += `<p><b>🔑 Từ khóa:</b> ${e.kw}</p>`;
+        if (e.loc) h += `<p><b>📍 Vị trí:</b> ${e.loc}</p>`;
+        if (e.quote) h += `<div class="quote">${e.quote}</div>`;
+        if (e.vi) h += `<p><b>📖 Giải thích:</b> ${e.vi}</p>`;
+        if (e.opts) h += `<p><b>Phân tích từng phương án:</b></p><ul class="opt-list">${Object.entries(e.opts).map(([L, w]) => `<li>${b.correct.includes(L) ? '✅' : '❌'} <b>${L}</b>: ${w}</li>`).join('')}</ul>`;
+        if (e.tip) h += `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>`;
+        return h;
+    }
+
+    function renderBlock(b) {
+        const dis = submitted ? 'disabled' : '';
+        let h = `<div class="q-block"><h2>${b.title}</h2><div class="q-instr">${b.instr}</div>`;
+        if (b.type === 'radio') {
+            if (b.prompt) h += `<div class="mc-question">${b.prompt}</div>`;
+            for (const it of b.items) {
+                const opts = it.options || b.options;
+                h += `<div class="tf-item" id="q-${it.n}">
+                    <div class="tf-stmt"><b>${it.n}</b>${it.text}</div>
+                    <div class="tf-options">
+                        ${opts.map(o => `<label data-val="${o.v}"><input type="radio" name="q${it.n}" value="${o.v}" ${user[it.n] === o.v ? 'checked' : ''} ${dis}> ${o.label}</label>`).join('')}
+                    </div>
+                    <div class="exp" id="exp-${it.n}"></div>
+                </div>`;
+            }
+        } else if (b.type === 'notes') {
+            h += `<div class="notes-box">${b.html.replace(/\{\{(\d+)\}\}/g, (m, n) => `<span id="q-${n}">${gap(+n)}</span>`)}</div>`;
+            h += `<div class="notes-exp-title">Giải thích chi tiết câu ${b.gaps[0]}–${b.gaps[b.gaps.length - 1]}</div>`;
+            h += b.gaps.map(n => `<div class="exp" id="exp-${n}"></div>`).join('');
+        } else if (b.type === 'drag') {
+            h += `<div class="drag-panel">
+                    <h3 class="drag-title">List of Headings</h3>
+                    <div class="chip-list" id="chipList"></div>
+                </div>`;
+            h += `<div class="notes-exp-title">Giải thích chi tiết câu ${b.items[0].n}–${b.items[b.items.length - 1].n}</div>`;
+            h += b.items.map(it => `<div class="exp" id="exp-${it.n}"></div>`).join('');
+        } else if (b.type === 'multi') {
+            const chosen = b.nums.map(k => user[k]).filter(Boolean);
+            h += `<div class="tf-item" id="q-${b.nums[0]}"><span id="q-${b.nums[1]}"></span>
+                <div class="tf-stmt">${b.question}</div>
+                <div class="tf-options multi-opts">
+                    ${b.options.map(o => `<label data-val="${o.v}"><input type="checkbox" name="m${b.nums[0]}" value="${o.v}" ${chosen.includes(o.v) ? 'checked' : ''} ${dis}><b>${o.v}</b><span>${o.label}</span></label>`).join('')}
+                </div>
+                <div class="exp" id="exp-${b.nums[0]}"></div>
+            </div>`;
+        } else if (b.type === 'select') {
+            if (b.listHtml) h += `<div class="list-box">${b.listHtml}</div>`;
+            for (const it of b.items) {
+                h += `<div class="sel-item" id="q-${it.n}">
+                    <div class="sel-row"><b>${it.n}</b><span>${it.text}</span>
+                        <select id="sel-${it.n}" aria-label="Question ${it.n}" ${dis}>
+                            <option value=""></option>
+                            ${b.options.map(o => `<option value="${o}" ${user[it.n] === o ? 'selected' : ''}>${o}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="exp" id="exp-${it.n}"></div>
+                </div>`;
+            }
+        }
+        return h + `</div>`;
+    }
+
+    function renderQuiz() {
+        document.getElementById('quiz-container').innerHTML =
+            TEST.blocks.map(renderBlock).join('') +
+            `<button class="btn-submit" id="submitQuizBtn" style="width:100%;padding:12px" ${submitted ? 'disabled' : ''}>Nộp bài và xem giải thích</button>`;
+
+        NUMS.forEach(n => {
+            const b = blockOf[n];
+            if (b.type === 'drag') return;
+            if (b.type === 'notes') {
+                document.getElementById(`inp-${n}`).addEventListener('input', e => { user[n] = e.target.value.trim(); updateNav(); });
+            } else if (b.type === 'multi') {
+                if (n !== b.nums[0]) return;
+                const boxes = [...document.querySelectorAll(`input[name="m${n}"]`)];
+                boxes.forEach(cb => cb.addEventListener('change', () => {
+                    let sel = boxes.filter(c => c.checked).map(c => c.value);
+                    if (sel.length > b.nums.length) { cb.checked = false; sel = sel.filter(v => v !== cb.value); }
+                    b.nums.forEach((k, i) => user[k] = sel[i] || "");
+                    updateNav();
+                }));
+            } else if (b.type === 'select') {
+                document.getElementById(`sel-${n}`).addEventListener('change', e => { user[n] = e.target.value; updateNav(); });
+            } else {
+                document.querySelectorAll(`input[name="q${n}"]`).forEach(r => r.addEventListener('change', e => {
+                    if (e.target.checked) user[n] = e.target.value;
+                    updateNav();
+                }));
+            }
+        });
+        document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        renderDrag();
+        updateNav();
+    }
+
+    // ================== KÉO THẢ HEADING ==================
+    const DRAG = TEST.blocks.find(b => b.type === 'drag');
+    let picked = null;
+
+    function renderDrag() {
+        if (!DRAG) return;
+        const used = new Set(DRAG.items.map(it => user[it.n]).filter(Boolean));
+        const list = document.getElementById('chipList');
+        list.innerHTML = DRAG.options.filter(o => !used.has(o)).map(o =>
+            `<div class="chip${picked === o ? ' picked' : ''}" draggable="${!submitted}" data-v="${o}">${DRAG.labels[o]}</div>`).join('');
+        list.classList.toggle('locked', submitted);
+        document.body.classList.toggle('picking', !!picked);
+        DRAG.items.forEach(it => {
+            let z = document.getElementById(`q-${it.n}`);
+            if (!z) {
+                const p = [...document.querySelectorAll('.reading-panel p')].find(p => p.querySelector('.para-letter')?.textContent.trim() === it.para);
+                z = document.createElement('div');
+                z.className = 'drop-zone';
+                z.id = `q-${it.n}`;
+                z.dataset.n = it.n;
+                p.parentNode.insertBefore(z, p);
+            }
+            const v = user[it.n];
+            z.classList.toggle('filled', !!v);
+            z.innerHTML = v
+                ? `<span class="dz-num">${it.n}</span><span class="dz-text" draggable="${!submitted}" data-v="${v}">${DRAG.labels[v]}</span>`
+                : `<span class="dz-num">${it.n}</span>`;
+            if (!submitted) z.classList.remove('correct', 'wrong');
+        });
+    }
+
+    function placeHeading(v, n, from) {
+        if (submitted) return;
+        const prev = user[n];
+        DRAG.items.forEach(it => { if (user[it.n] === v) user[it.n] = ''; });
+        if (from && prev && from !== n) user[from] = prev;   // đổi chỗ hai heading
+        user[n] = v;
+        picked = null;
+        renderDrag();
+        updateNav();
+    }
+    function removeHeading(n) {
+        if (submitted) return;
+        user[n] = '';
+        renderDrag();
+        updateNav();
+    }
+
+    if (DRAG) {
+        document.addEventListener('dragstart', e => {
+            if (submitted) return;
+            const chip = e.target.closest && e.target.closest('.chip');
+            const filled = e.target.closest && e.target.closest('.drop-zone .dz-text');
+            if (!chip && !filled) return;
+            const data = chip ? { v: chip.dataset.v, from: null } : { v: filled.dataset.v, from: +filled.closest('.drop-zone').dataset.n };
+            e.dataTransfer.setData('text/plain', JSON.stringify(data));
+            e.dataTransfer.effectAllowed = 'move';
+        });
+        document.addEventListener('dragover', e => {
+            const t = e.target.closest && (e.target.closest('.drop-zone') || e.target.closest('#chipList'));
+            if (!t || submitted) return;
+            e.preventDefault();
+            document.querySelectorAll('.over').forEach(x => x !== t && x.classList.remove('over'));
+            t.classList.add('over');
+        });
+        document.addEventListener('dragleave', e => {
+            const t = e.target.closest && (e.target.closest('.drop-zone') || e.target.closest('#chipList'));
+            if (t && !t.contains(e.relatedTarget)) t.classList.remove('over');
+        });
+        document.addEventListener('drop', e => {
+            document.querySelectorAll('.over').forEach(x => x.classList.remove('over'));
+            if (submitted) return;
+            let data;
+            try { data = JSON.parse(e.dataTransfer.getData('text/plain')); } catch (_) { return; }
+            const zone = e.target.closest && e.target.closest('.drop-zone');
+            const list = e.target.closest && e.target.closest('#chipList');
+            if (zone) { e.preventDefault(); placeHeading(data.v, +zone.dataset.n, data.from); }
+            else if (list && data.from) { e.preventDefault(); removeHeading(data.from); }
+        });
+        document.addEventListener('dragend', () => document.querySelectorAll('.over').forEach(x => x.classList.remove('over')));
+        document.addEventListener('click', e => {
+            if (submitted) return;
+            const chip = e.target.closest && e.target.closest('.chip');
+            if (chip) { picked = picked === chip.dataset.v ? null : chip.dataset.v; renderDrag(); return; }
+            const zone = e.target.closest && e.target.closest('.drop-zone');
+            if (zone) {
+                const n = +zone.dataset.n;
+                if (picked) placeHeading(picked, n, null);
+                else if (user[n]) removeHeading(n);
+            }
+        });
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('navPart');
+        nav.innerHTML = `<span>Part ${TEST.part}</span>` + NUMS.map(n => `<button class="nav-num" id="nav-${n}" data-q="${n}">${n}</button>`).join('');
+        nav.querySelectorAll('.nav-num').forEach(btn => btn.addEventListener('click', () => {
+            const n = +btn.dataset.q;
+            const el = document.getElementById(`q-${n}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const inp = document.getElementById(`inp-${n}`) || document.getElementById(`sel-${n}`);
+            if (inp && !submitted) setTimeout(() => inp.focus({ preventScroll: true }), 300);
+        }));
+    }
+
+    function updateNav() {
+        NUMS.forEach(n => {
+            const b = document.getElementById(`nav-${n}`);
+            b.className = 'nav-num';
+            if (submitted) b.classList.add(isCorrect(n) ? 'correct' : 'wrong');
+            else if (user[n]) b.classList.add('answered');
+        });
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        const blanks = NUMS.filter(n => !user[n]).length;
+        if (blanks > 0 && !confirm(`Bạn còn ${blanks} câu chưa trả lời. Vẫn nộp bài?`)) return;
+
+        submitted = true;
+        let score = 0;
+        TEST.blocks.filter(b => b.type === 'multi').forEach(b => {
+            const sel = b.nums.map(k => user[k]).filter(Boolean);
+            const hits = sel.filter(v => b.correct.includes(v)), miss = sel.filter(v => !b.correct.includes(v));
+            const ordered = [...hits, ...miss];
+            b.nums.forEach((k, i) => user[k] = ordered[i] || "");
+        });
+        NUMS.forEach(n => {
+            const ok = isCorrect(n);
+            if (ok) score++;
+            const mb = blockOf[n];
+            if (mb.type === 'multi') {
+                if (n !== mb.nums[0]) return;
+                const sel = mb.nums.map(k => user[k]).filter(Boolean);
+                const cnt = sel.filter(v => mb.correct.includes(v)).length;
+                const box = document.getElementById(`exp-${n}`);
+                box.innerHTML = multiExp(mb, sel, cnt);
+                box.className = `exp show ${cnt === mb.correct.length ? 'ok' : 'bad'}`;
+                document.querySelectorAll(`#q-${n} label`).forEach(l => {
+                    if (mb.correct.includes(l.dataset.val)) l.classList.add('is-correct');
+                    else if (sel.includes(l.dataset.val)) l.classList.add('is-wrong');
+                });
+                return;
+            }
+            const box = document.getElementById(`exp-${n}`);
+            box.innerHTML = expHtml(n);
+            box.className = `exp show ${ok ? 'ok' : 'bad'}`;
+            const t = blockOf[n].type;
+            if (t === 'notes') document.getElementById(`inp-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            else if (t === 'select') document.getElementById(`sel-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            else if (t === 'drag') { /* tô màu ô sau khi renderDrag */ }
+            else document.querySelectorAll(`#q-${n} label`).forEach(l => {
+                if (l.dataset.val === correctVal(n)) l.classList.add('is-correct');
+                else if (l.dataset.val === user[n]) l.classList.add('is-wrong');
+            });
+        });
+        picked = null;
+        renderDrag();
+        if (DRAG) DRAG.items.forEach(it => document.getElementById(`q-${it.n}`).classList.add(isCorrect(it.n) ? 'correct' : 'wrong'));
+        document.querySelectorAll('.notes-exp-title').forEach(x => x.classList.add('show'));
+        document.querySelectorAll('.quiz-panel input, .quiz-panel select').forEach(el => el.disabled = true);
+        document.getElementById('submitQuizBtn').disabled = true;
+        document.getElementById('navSubmitBtn').disabled = true;
+        document.getElementById('scoreDisplay').innerText = `${score} / ${TOTAL}`;
+
+        const summary = document.getElementById('summary');
+        summary.innerHTML = `<b>Kết quả: ${score}/${TOTAL} câu đúng.</b>`;
+        summary.classList.add('show');
+        document.getElementById('quizPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        updateNav();
+    }
+
+    function resetAll() {
+        clearAllHighlights();
+        submitted = false;
+        picked = null;
+        user = emptyUser();
+        document.getElementById('scoreDisplay').innerText = `0 / ${TOTAL}`;
+        document.getElementById('summary').classList.remove('show');
+        document.getElementById('navSubmitBtn').disabled = false;
+        renderQuiz();
+        document.getElementById('quizPanel').scrollTo({ top: 0 });
+    }
+
+    // ---------- HIGHLIGHT & NOTES (giống IELTS trên máy tính) ----------
+    const hl = { notes: {}, seq: 0 };
+    const hlMenu = document.getElementById('hlMenu');
+    const notePop = document.getElementById('notePop');
+    let pendingRange = null, activeId = null, noteId = null;
+
+    function hlRoot(node) {
+        const el = node && (node.nodeType === 1 ? node : node.parentElement);
+        if (!el || el.closest('input, textarea, button, .hl-menu, .note-pop, .navbar, .topbar, .drop-zone, .chip')) return null;
+        return el.closest('.reading-panel, .quiz-panel');
+    }
+
+    function wrapRange(range, id) {
+        let root = range.commonAncestorContainer;
+        if (root.nodeType !== 1) root = root.parentNode;
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => (range.intersectsNode(n) && n.nodeValue.trim() &&
+                !n.parentElement.closest('input, textarea, button, script, style, .drop-zone, .chip'))
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        if (root.nodeType === 3 && range.intersectsNode(root)) nodes.push(root);
+        let made = 0;
+        nodes.forEach(n => {
+            const start = n === range.startContainer ? range.startOffset : 0;
+            const end = n === range.endContainer ? range.endOffset : n.length;
+            if (start >= end) return;
+            if (end < n.length) n.splitText(end);
+            const target = start > 0 ? n.splitText(start) : n;
+            if (!target.nodeValue.trim()) return;
+            const m = document.createElement('mark');
+            m.className = 'hl';
+            m.dataset.id = id;
+            target.parentNode.insertBefore(m, target);
+            m.appendChild(target);
+            made++;
+        });
+        return made;
+    }
+
+    const marksOf = id => document.querySelectorAll(`mark.hl[data-id="${id}"]`);
+
+    function unwrap(id) {
+        marksOf(id).forEach(m => {
+            const p = m.parentNode;
+            while (m.firstChild) p.insertBefore(m.firstChild, m);
+            p.removeChild(m);
+            p.normalize();
+        });
+        delete hl.notes[id];
+    }
+
+    function clearAllHighlights() {
+        [...new Set([...document.querySelectorAll('mark.hl')].map(m => m.dataset.id))].forEach(unwrap);
+        hl.notes = {};
+    }
+
+    function refreshNote(id) {
+        const marks = marksOf(id);
+        const txt = hl.notes[id];
+        marks.forEach((m, k) => {
+            m.classList.toggle('has-note', !!txt);
+            m.classList.toggle('note-end', !!txt && k === marks.length - 1);
+            if (txt) m.title = txt; else m.removeAttribute('title');
+        });
+    }
+
+    function place(el, x, y) {
+        el.style.display = 'block';
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(x - w / 2, innerWidth - w - 6)) + 'px';
+        el.style.top = Math.max(6, Math.min(y + h > innerHeight - 6 ? y - h - 30 : y, innerHeight - h - 6)) + 'px';
+    }
+
+    function showMenu(x, y, mode) {
+        hlMenu.innerHTML = mode === 'new'
+            ? `<button data-a="hl">Highlight</button><button data-a="note">Notes</button>`
+            : `<button data-a="note">${hl.notes[activeId] ? 'Edit note' : 'Notes'}</button><button data-a="clear">Clear</button><button data-a="clearall">Clear all</button>`;
+        place(hlMenu, x, y);
+    }
+    const hideMenu = () => { hlMenu.style.display = 'none'; };
+    const hideNote = () => { notePop.style.display = 'none'; noteId = null; };
+
+    function openNote(id) {
+        noteId = id;
+        const marks = marksOf(id);
+        if (!marks.length) return;
+        const quote = [...marks].map(m => m.textContent).join(' ');
+        document.getElementById('npQuote').textContent = '"' + (quote.length > 90 ? quote.slice(0, 90) + '…' : quote) + '"';
+        document.getElementById('npText').value = hl.notes[id] || '';
+        const r = marks[marks.length - 1].getBoundingClientRect();
+        place(notePop, r.left + r.width / 2, r.bottom + 8);
+        document.getElementById('npText').focus();
+    }
+
+    function handlePointer(e) {
+        if (e.target.closest && e.target.closest('.hl-menu, .note-pop')) return false;
+        const sel = getSelection();
+        if (sel.rangeCount && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const r1 = hlRoot(range.startContainer), r2 = hlRoot(range.endContainer);
+            if (r1 && r1 === r2 && range.toString().trim()) {
+                pendingRange = range.cloneRange();
+                const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.bottom > 0 && r.top < innerHeight);
+                const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+                const x = e.clientX ?? rect.right, y = e.clientY != null ? Math.max(e.clientY, rect.bottom) : rect.bottom;
+                showMenu(x, Math.min(y, innerHeight - 10) + 8, 'new');
+                return true;
+            }
+        }
+        const mark = e.target.closest && e.target.closest('mark.hl');
+        if (mark) {
+            activeId = mark.dataset.id;
+            const x = e.clientX ?? mark.getBoundingClientRect().left;
+            const y = e.clientY ?? mark.getBoundingClientRect().bottom;
+            showMenu(x, y + 12, 'existing');
+            return true;
+        }
+        hideMenu();
+        return false;
+    }
+
+    document.addEventListener('mouseup', e => setTimeout(() => handlePointer(e), 0));
+    document.addEventListener('touchend', e => setTimeout(() => handlePointer({
+        target: e.target,
+        clientX: e.changedTouches[0]?.clientX,
+        clientY: e.changedTouches[0]?.clientY
+    }), 250));
+    document.addEventListener('contextmenu', e => {
+        const inMark = e.target.closest && e.target.closest('mark.hl');
+        const sel = getSelection();
+        if (inMark || (!sel.isCollapsed && hlRoot(sel.anchorNode))) e.preventDefault();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!e.target.closest('.note-pop') && notePop.style.display === 'block') hideNote();
+    });
+
+    hlMenu.addEventListener('mousedown', e => e.preventDefault());
+    hlMenu.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'hl' || (a === 'note' && pendingRange && hlMenu.querySelector('[data-a="hl"]'))) {
+            const id = 'h' + (++hl.seq);
+            if (wrapRange(pendingRange, id)) {
+                getSelection().removeAllRanges();
+                if (a === 'note') { hideMenu(); openNote(id); return; }
+            }
+        } else if (a === 'note') {
+            hideMenu(); openNote(activeId); return;
+        } else if (a === 'clear') {
+            unwrap(activeId);
+        } else if (a === 'clearall') {
+            clearAllHighlights();
+        }
+        pendingRange = null;
+        hideMenu();
+    });
+
+    document.getElementById('npSave').addEventListener('click', () => {
+        const t = document.getElementById('npText').value.trim();
+        if (t) hl.notes[noteId] = t; else delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npDelete').addEventListener('click', () => {
+        delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npCancel').addEventListener('click', hideNote);
+    document.querySelectorAll('.reading-panel, .quiz-panel').forEach(p => p.addEventListener('scroll', () => { hideMenu(); hideNote(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideMenu(); hideNote(); } });
+
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    document.getElementById('navSubmitBtn').addEventListener('click', evaluateQuiz);
+    buildNav();
+    renderQuiz();
+</script>
+</body>
+</html>
